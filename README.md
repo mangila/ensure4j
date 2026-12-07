@@ -20,7 +20,7 @@ There is also support for functional programming pipelines and Java Streams.
 
 > [!NOTE]
 > Using Ensure4j with vibe coding is a great way to safeguard the integrity of your code. This library will help the agent
-to act more defensively.
+to act more defensively. See [Agent Skill](#agent-skill-for-ai-coding-assistants) for adding Ensure4j instructions to your AI assistant.
 
 ## Get started
 
@@ -163,6 +163,46 @@ performance penalty that might waste some CPU cycles/stack frames.
 
 And of course, you can always roll your own or do explicit checks, and I have done that in the past; that's why I
 created Ensure4j.
+
+## Agent Skill for AI Coding Assistants
+
+Ensure4j provides a [`SKILL.md`](SKILL.md) skill file for AI coding agents (such as JetBrains Junie, Claude Code, Cursor, GitHub Copilot, Windsurf, Roo Code, etc.). Adding the skill file to your project guides AI agents to use Ensure4j for precondition checks, defensive programming, and parameter validation.
+
+### Adding the Skill to Your Project
+
+Depending on the AI tool used in your project, you can install the skill file as follows:
+
+#### JetBrains Junie
+Add the skill to your project's `.junie/skills` directory:
+
+```bash
+mkdir -p .junie/skills/ensure4j
+curl -sSL https://raw.githubusercontent.com/mangila/ensure4j/main/SKILL.md -o .junie/skills/ensure4j/SKILL.md
+```
+
+#### Claude Code
+Add the skill to your project's `.claude/skills` directory:
+
+```bash
+mkdir -p .claude/skills/ensure4j
+curl -sSL https://raw.githubusercontent.com/mangila/ensure4j/main/SKILL.md -o .claude/skills/ensure4j/SKILL.md
+```
+
+#### Cursor
+Add the skill as a Cursor rule in `.cursor/rules/ensure4j.mdc` or reference `SKILL.md` in your `.cursorrules`:
+
+```bash
+mkdir -p .cursor/rules
+curl -sSL https://raw.githubusercontent.com/mangila/ensure4j/main/SKILL.md -o .cursor/rules/ensure4j.mdc
+```
+
+#### GitHub Copilot & General Agents
+Copy `SKILL.md` or reference it in your project's agent instruction file (such as `.github/copilot-instructions.md` or `AGENTS.md`):
+
+```bash
+mkdir -p .agents/skills/ensure4j
+curl -sSL https://raw.githubusercontent.com/mangila/ensure4j/main/SKILL.md -o .agents/skills/ensure4j/SKILL.md
+```
 
 ## Example usage
 

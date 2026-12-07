@@ -25,6 +25,7 @@ Make sure the formatting is correct by running the following command: "mise form
 - Create methods with descriptive names
 - Use contracts for methods with the annotation `@org.jetbrains.annotations.Contract;`
 - Use Javadocs for all public methods
+- Make sure `SKILL.md` is up to date.
 
 Follow the example below in implementation for public methods in Ensure.java:
 
@@ -155,4 +156,3 @@ Avoid heavy operations for methods as they are used in performance-critical path
 ### Review
 
 After a successful session write to an .md file called `CHANGES.md` with what you changed together with a "Findings"
-section where you give suggestions how I can prompt better or update the `AGENTS.md` for a better execution.
