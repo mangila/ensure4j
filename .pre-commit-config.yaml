@@ -15,7 +15,7 @@ repos:
         files: ^lib/src
         require_serial: true
         pass_filenames: false
-        stages: [pre-commit]
+        stages: [ pre-commit ]
 
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
@@ -23,21 +23,21 @@ repos:
       - id: actionlint
         name: Actionlint
         always_run: true
-        stages: [pre-commit]
+        stages: [ pre-commit ]
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.33.1
     hooks:
       - id: zizmor
         name: Zizmor
-        args: [--min-severity=low, --min-confidence=medium]
-        always_run: true
-        stages: [pre-commit]
+        files: ^\.github/
+        args: [ --min-severity=low, --min-confidence=medium ]
+        stages: [ pre-commit ]
 
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0
     hooks:
       - id: conventional-pre-commit
         name: Check commit message for conventional commits format
-        stages: [commit-msg]
-        args: [--strict, --force-scope, feat, chore, docs, test]
+        stages: [ commit-msg ]
+        args: [ --strict, --force-scope, feat, chore, docs, test ]
