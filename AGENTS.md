@@ -1,12 +1,9 @@
 # Development Guidelines for Ensure4j
 
-## Context and your purpose
-
-You are a Java developer and an QA Engineer, and you want to contribute to the project.
-
-### Prerequisites
+## Prerequisites
 
 - **Java**: The project is compiled with Java 17
+- **Mise** For tools see `mise.toml` file
 - **Maven**: Use the installed Mise Maven installation.
 
 ## How to contribute
@@ -33,6 +30,7 @@ Follow the example below in implementation for public methods in Ensure.java:
 
 ```java
 import java.util.function.Supplier;
+
 import org.jetbrains.annotations.Contract;
 
 // ... existing code ...
@@ -50,8 +48,8 @@ import org.jetbrains.annotations.Contract;
  */
 @Contract("null, _ -> fail; !null, _ -> param1")
 public static String endsWith(String string, String suffix) {
-  return Ensure.endsWith(
-          string, suffix, EnsureStringOps.STRING_MUST_END_WITH_FORMAT.formatted(suffix));
+    return Ensure.endsWith(
+            string, suffix, EnsureStringOps.STRING_MUST_END_WITH_FORMAT.formatted(suffix));
 }
 
 /**
@@ -68,7 +66,7 @@ public static String endsWith(String string, String suffix) {
  */
 @Contract("null, _, _ -> fail; !null, _, _ -> param1")
 public static String endsWith(String string, String suffix, String exceptionMessage) {
-  return Ensure.endsWith(string, suffix, () -> EnsureException.from(exceptionMessage));
+    return Ensure.endsWith(string, suffix, () -> EnsureException.from(exceptionMessage));
 }
 
 /**
@@ -87,7 +85,7 @@ public static String endsWith(String string, String suffix, String exceptionMess
 @Contract("null, _, _ -> fail; !null, _, _ -> param1")
 public static String endsWith(
         String string, String suffix, Supplier<? extends RuntimeException> exceptionSupplier) {
-  return EnsureStringOps.endsWith(string, suffix, exceptionSupplier);
+    return EnsureStringOps.endsWith(string, suffix, exceptionSupplier);
 }
 
 // ... existing code ...
@@ -118,13 +116,13 @@ static final String SUFFIX_MUST_NOT_BE_NULL_MESSAGE = "suffix must not be null";
 @Contract("null, _, _ -> fail; _, null, _ -> fail; !null, !null, _ -> param1")
 static String endsWith(
         String string, String suffix, Supplier<? extends RuntimeException> exceptionSupplier) {
-  if (suffix == null) {
-    throw EnsureException.from(SUFFIX_MUST_NOT_BE_NULL_MESSAGE);
-  }
-  if (!EnsureUtils.hasSuffix(string, suffix)) {
-    throw getSupplierOrThrow(exceptionSupplier);
-  }
-  return string;
+    if (suffix == null) {
+        throw EnsureException.from(SUFFIX_MUST_NOT_BE_NULL_MESSAGE);
+    }
+    if (!EnsureUtils.hasSuffix(string, suffix)) {
+        throw getSupplierOrThrow(exceptionSupplier);
+    }
+    return string;
 }
 
 // ... existing code ...
@@ -146,14 +144,15 @@ Abort everything if tests fail in more than two iterations.
 
 - Use descriptive `@DisplayName` where it adds clarity.
 - For negative cases, use `assertThatThrownBy` or `assertThatCode(...).throwsException()`.
-- Get the full structure of all the classes and test classes to get a full understanding of the code. To know which Ensure.java methods are tested, to the right Ops test class.
+- Get the full structure of all the classes and test classes to get a full understanding of the code. To know which
+  Ensure.java methods are tested, to the right Ops test class.
 - Only write tests for the Ensure.java methods, to the delegated methods in the Ops test classes.
 
 ### Performance
 
-Avoid heavy operations for methods as they are often used in performance-critical paths.
+Avoid heavy operations for methods as they are used in performance-critical paths.
 
 ### Review
 
 After a successful session write to an .md file called `CHANGES.md` with what you changed together with a "Findings"
-section where you give suggestions how I can prompt better or update the `guidelines.md` for a better execution.
+section where you give suggestions how I can prompt better or update the `AGENTS.md` for a better execution.

@@ -12,15 +12,22 @@ dir = "./lib"
 run = "mvn spotless:apply"
 
 [tasks.compile]
-description = "Compile and Spotbugs"
+description = "Run Test Compilation phase"
 dir = "./lib"
-run = "mvn clean test-compile spotbugs:check"
+run = "mvn clean test-compile"
+
+[tasks.spotbugs]
+depends = ["format", "compile"]
+description = "Spotbugs check"
+dir = "./lib"
+run = "mvn spotbugs:check"
 
 [tasks.test]
-description = "Format and test"
+depends = ["format", "spotbugs"]
+description = "Run Unit tests"
 dir = "./lib"
-run = "mise format && mvn clean test"
+run = "mvn clean test"
 
 [tasks.megalint]
 description = "Megalint with Java flavor"
-run = "podman run --rm -v $(pwd):/tmp/lint:rw docker.io/oxsecurity/megalinter-java"
+run = "podman run --rm -v $(pwd):/tmp/lint:rw ghcr.io/oxsecurity/megalinter-java"

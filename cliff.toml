@@ -1,0 +1,28 @@
+[changelog]
+body = """
+{% if version %}\
+## [{{ version | trim_start_matches(pat="v") | trim_start_matches(pat="ensure4j-") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group }}
+{% for commit in commits %}
+- {% if commit.scope %}*({{ commit.scope }})* {% endif %}{% if commit.breaking %}**BREAKING:** {% endif %}{{ commit.message | upper_first }}
+{% endfor %}\
+{% endfor %}\
+{% endif %}\
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = false
+split_commits = false
+commit_parsers = [
+    { message = "^docs\\(changelog\\):", skip = true },
+    { message = "^feat", group = "New Features" },
+    { message = "^chore", group = "Other" },
+    { message = "^docs", group = "Documentation" },
+    { message = "^test", group = "Test" },
+]
+filter_commits = false
+tag_pattern = "^(v|ensure4j-)[0-9]+\\.[0-9]+\\.[0-9]+$"
+sort_commits = "oldest"
