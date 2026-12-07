@@ -32,8 +32,8 @@ Set up pre-commit hooks.
 pre-commit install
 ```
 
-## Agent Setup
+## Agent Usage
 
-There is support for JetBrains agent Junie to do some vibe coding for the project.
+See `AGENTS.md` for more information.
 
-The `.junie/guidelines.md` file contains the instructions for the agent context.
+- <https://agents.md/>
