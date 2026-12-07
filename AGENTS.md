@@ -6,7 +6,7 @@ You are a Java developer and an QA Engineer, and you want to contribute to the p
 
 ### Prerequisites
 
-- **Java**: The project is compiled with Java 17 and developed with Java 25 for outermost compatibility.
+- **Java**: The project is compiled with Java 17
 - **Maven**: Use the installed Mise Maven installation.
 
 ## How to contribute
