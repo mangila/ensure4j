@@ -6,7 +6,7 @@
 
 # All available variables are described in documentation
 # https://megalinter.io/latest/configuration/#all-available-variables
-APPLY_FIXES: none
+APPLY_FIXES: all
 PRINT_ALL_FILES: true
 LOG_FILE: none
 FLAVOR_SUGGESTIONS: false
